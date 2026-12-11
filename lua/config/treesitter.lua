@@ -63,6 +63,14 @@ vim.api.nvim_create_autocmd('FileType', {
 
         if vim.treesitter.query.get(lang, 'highlights') then
             vim.treesitter.start()
+
+            -- The diff parser doesn't understand git log headers (commit, Author, Date),
+            -- so keep Fugitive's regex syntax underneath for those. Both run at once:
+            -- treesitter highlights are drawn over the regex syntax, so they win wherever
+            -- the diff parser has a capture, and the regex syntax shows through elsewhere.
+            if args.match == 'git' then
+                vim.bo[args.buf].syntax = 'git'
+            end
         end
 
         if vim.treesitter.query.get(lang, 'folds') then
