@@ -10,3 +10,6 @@ vim.keymap.set("n", "<leader>gl", ":vert Git log<CR>")
 vim.keymap.set("n", "<leader>gd", ":vert Git diff") -- No <CR> to leave access to aliases and args
 
 vim.keymap.set("n", "<leader>gx", ":GBrowse<CR>")
+
+vim.keymap.set("n", "<leader>go", ":Git checkout <C-r><C-f><CR>") -- file rather than word to keep slashes, as in origin/main
+vim.keymap.set("x", "<leader>go", [["zy:Git checkout <C-r>z<CR>]])
